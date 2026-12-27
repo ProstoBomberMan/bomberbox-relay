@@ -4,7 +4,12 @@ const { WebSocketServer } = require('ws');
 
 const rooms = new Map();
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const server = http.createServer((req, res) => res.end('BomberBox relay OK'));
+let players = 0;
+const server = http.createServer((req, res) => {
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  if (req.url === '/nick') return res.end('Гравець' + String(++players).padStart(2, '0'));
+  res.end('BomberBox relay OK');
+});
 const wss = new WebSocketServer({ server, maxPayload: 1 << 20 });
 
 function newCode() {
